@@ -275,6 +275,11 @@ class FormItemModel extends GyListModel
             $content_arr = $data;
         }
 
+        //解码后可能得到非数组（如空提交时 json_decode('""') 得到字符串），统一兜底为无内容
+        if(!is_array($content_arr) || empty($content_arr)){
+            return '';
+        }
+
         $options = json_decode(htmlspecialchars_decode($options), true);
         //检测内容格式是否正确，且text内容项有没填写
         try{

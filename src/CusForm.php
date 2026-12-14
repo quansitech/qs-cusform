@@ -107,6 +107,9 @@ class CusForm
             case FormItemModel::RADIO_TEXT:
             case FormItemModel::CHECKBOX_TEXT:
                 $arr = json_decode(htmlspecialchars_decode($content), true);
+                if(!is_array($arr)){
+                    break;
+                }
                 if(isset($arr['title'])){
                     $arr = [ $arr ];
                 }

@@ -14,7 +14,8 @@ class RadioText implements FormType
         $view = new View();
 
         if ($form_type['value']){
-            $form_type['value']=json_decode(htmlspecialchars_decode($form_type['value']),true);
+            $decoded_value = json_decode(htmlspecialchars_decode($form_type['value']), true);
+            $form_type['value'] = is_array($decoded_value) ? $decoded_value : [];
         }
         $view->assign('form', $form_type);
         $view->assign('gid',md5(Str::uuid()));
